@@ -28,11 +28,37 @@ $$\min_{l_j \le i \le r_j} a_i$$
 
 #### ทำตรง ๆ (Brute Force)
 
+เราก็ loop ตามที่เขาถามได้เลย
+
 ```cpp
-// ...
+#include <bits/stdc++.h>
+
+using namespace std;
+
+typedef long long ll;
+
+const ll inf = 1e18;
+
+int main() {
+    ll n, q;
+    cin >> n >> q;
+    ll arr[n];
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+    for (int i = 0; i < q; i++) {
+        ll l, r;
+        cin >> l >> r;
+        ll ans = inf;
+        for (int j = l; j <= r; j++) {
+            ans = min(ans, arr[j]);
+        }
+        cout << ans << '\n';
+    }
+}
 ```
 
-Time Complexity คือ `O(...)` ซึ่งไม่น่าจะทัน
+Time Complexity คือ $O(nq)$ หรือจะทำงานประมาณ $4 \cdot 10^{10}$ ครั้ง ซึ่งไม่น่าจะทัน
 
 > [!NOTE]
 > หากเรียน Prefix Sum มาแล้ว จะเห็นว่าเราไม่สามารถใช้ไอเดียเดียวกัน (Inclusion-Exclusion) ได้ เนื่องจาก Min ลบส่วนที่เกินออกไม่ได้เหมือนผลรวม
